@@ -101,6 +101,25 @@ fi
 # zoxide (replaces fasd): `j foo` jumps, `ji foo` picks interactively with fzf
 if (( $+commands[zoxide] )); then
   zsh_cached_init zoxide "zoxide init zsh --cmd j"
+
+  # fasd-style comma completion: `cd ,dot,mod<Tab>` offers zoxide's matching
+  # directories, best first (zoxide tracks directories only, not files)
+  function _zoxide_comma {
+    [[ "$PREFIX" == ,* ]] || return 1
+    local -a terms dirs
+    local term pattern='(#i)*'
+    terms=(${(s:,:)PREFIX})
+    for term in $terms; pattern+="${(b)term}*"
+    # like fasd, terms match anywhere in the path, in order
+    dirs=(${(f)"$(zoxide query --list 2>/dev/null)"})
+    dirs=(${(M)dirs:#${~pattern}})
+    (( $#dirs )) || return 1
+    compstate[insert]=menu
+    compadd -U -V zoxide -- $dirs
+  }
+  zstyle -a ':completion:*' completer _zc
+  zstyle ':completion:*' completer _zoxide_comma ${_zc:#_zoxide_comma}
+  unset _zc
 fi
 
 # key mappings
