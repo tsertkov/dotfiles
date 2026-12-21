@@ -1,2 +1,5 @@
 brew "stow"
 brew "zsh"
+brew "starship"
+brew "zoxide"
+brew "fzf"
