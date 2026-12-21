@@ -86,9 +86,10 @@ bindkey -M emacs "^P" history-substring-search-up
 bindkey -M emacs "^N" history-substring-search-down
 bindkey -M vicmd "k" history-substring-search-up
 bindkey -M vicmd "j" history-substring-search-down
+# arrow keys come from terminfo, which is empty without a terminal (e.g. in CI)
 for keymap in 'emacs' 'viins'; do
-  bindkey -M "$keymap" "$key_info[Up]" history-substring-search-up
-  bindkey -M "$keymap" "$key_info[Down]" history-substring-search-down
+  [[ -n "$key_info[Up]" ]] && bindkey -M "$keymap" "$key_info[Up]" history-substring-search-up
+  [[ -n "$key_info[Down]" ]] && bindkey -M "$keymap" "$key_info[Down]" history-substring-search-down
 done
 unset keymap
 
