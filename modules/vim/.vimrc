@@ -103,8 +103,17 @@ let g:netrw_banner=0        " disable annoying banner
 let g:netrw_browse_split=4  " open in prior window
 let g:netrw_altv=1          " open splits to the right
 let g:netrw_liststyle=3     " tree view
-let g:netrw_list_hide=netrw_gitignore#Hide()
-let g:netrw_list_hide.=',\(^\|\s\s\)\zs\.\S\+'
+" Newer Vim ships netrw as an optional package that is only loaded after the
+" vimrc, so add it to 'runtimepath' now to make netrw_gitignore#Hide() callable
+silent! packadd! netrw
+let s:netrw_hide = []
+silent! let s:gitignored = netrw_gitignore#Hide()
+if exists('s:gitignored') && !v:shell_error && s:gitignored !=# ''
+  call add(s:netrw_hide, s:gitignored)
+endif
+call add(s:netrw_hide, '\(^\|\s\s\)\zs\.\S\+')
+let g:netrw_list_hide=join(s:netrw_hide, ',')
+unlet! s:netrw_hide s:gitignored
 let g:netrw_winsize=30
 let g:netrw_home='~/.cache/vim'
 
