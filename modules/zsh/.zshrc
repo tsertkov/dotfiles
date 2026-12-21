@@ -140,7 +140,7 @@ fi
 # kitty special
 if (( $+commands[kitty] )); then
   alias d="kitty +kitten diff"
-  alias ssh="kitty +kitten ssh"
+  alias s="kitty +kitten ssh"
   alias icat="kitty +kitten icat"
 fi
 

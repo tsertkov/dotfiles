@@ -52,6 +52,11 @@
   process = git-lfs filter-process
   required = true
 [init]
-  defaultBranch = master
+	defaultBranch = main
 [pull]
 	rebase = false
+[safe]
+	directory = *
+[user]
+	name = Aleks Tsertkov
+	email = tsertkov@gmail.com
