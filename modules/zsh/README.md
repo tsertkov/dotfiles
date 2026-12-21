@@ -1,5 +1,16 @@
 # zsh
 
+## Plugins and prompt
+
+- Plugins are managed by [antidote](https://antidote.sh) (git submodule in `modules/antidote`).
+  The list lives in [`.zsh_plugins.txt`](.zsh_plugins.txt), stowed to `~/.zsh_plugins.txt`, with every bundle pinned to a commit.
+  A static load file is generated into `var/zsh-init-cache/zsh_plugins.zsh` whenever the list changes, so antidote itself is not loaded on a normal startup.
+- `make update-plugins` moves every bundle to its latest commit and re-pins it; review with `git diff`.
+- The prompt is [Starship](https://starship.rs), configured in `modules/starship/.config/starship.toml` to look like the old prezto sorin theme.
+- Directory jumping uses [zoxide](https://github.com/ajeetdsouza/zoxide) as `j` (`ji` for the interactive fzf picker).
+  To carry over fasd history once: `zoxide import --from=z ~/.fasd`.
+- Init scripts (brew, starship, zoxide, direnv, rbenv) are cached in `var/zsh-init-cache`; delete a file there after upgrading the tool to refresh it.
+
 ## Profiling startup time
 
 Run zsh with `__zprof` environment variable set and zsh will run builtin profiler.

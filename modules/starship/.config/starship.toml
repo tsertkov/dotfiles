@@ -1,0 +1,109 @@
+# ~/.config/starship.toml
+#
+# Mirrors the old prezto "sorin" based prompt-aleks theme:
+#   left:  [user@host over ssh] shortened-pwd ❯❯❯
+#   right: (venv) ✘ status  duration  V  (aws:profile)  branch  git-status
+# Docs: https://starship.rs/config/
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+
+format = """
+($username$hostname )\
+$directory\
+$character"""
+
+right_format = """
+$python\
+$status\
+$cmd_duration\
+${env_var.VIM}\
+$aws\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status"""
+
+# user@host, only over SSH (username also shows when root)
+[username]
+format = '[$user]($style)'
+style_user = 'bright-red'
+style_root = 'bold red'
+
+[hostname]
+ssh_only = true
+format = '[@](white)[$hostname]($style)'
+style = 'yellow'
+
+# ~/d/m/zsh: every parent dir shortened to one letter, like prompt-pwd
+[directory]
+style = 'blue'
+truncation_length = 1
+truncate_to_repo = false
+fish_style_pwd_dir_length = 1
+truncation_symbol = ''
+format = '[$path]($style)[$read_only]($read_only_style)'
+read_only = ' #'
+
+[character]
+success_symbol = ' [❯](bold red)[❯](bold yellow)[❯](bold green)'
+error_symbol = ' [❯](bold red)[❯](bold yellow)[❯](bold green)'
+vimcmd_symbol = ' [❮](bold green)[❮](bold yellow)[❮](bold red)'
+
+# (venv) only when a virtualenv is active, no python version
+[python]
+format = '[(\($virtualenv\) )]($style)'
+style = 'yellow'
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[status]
+disabled = false
+format = '[✘ $status]($style) '
+style = 'red'
+
+[cmd_duration]
+min_time = 2_000
+format = '[$duration]($style) '
+style = 'yellow'
+
+# inside a :shell from vim
+[env_var.VIM]
+variable = 'VIM'
+format = '[V]($style) '
+style = 'bold cyan'
+
+# (aws:profile) whenever a profile is set (awsume, AWS_PROFILE, granted)
+[aws]
+format = '[(\(aws:$profile\) )]($style)'
+style = 'yellow'
+force_display = true
+
+[git_branch]
+format = '[$branch]($style)'
+only_attached = true
+style = 'bold green'
+
+[git_commit]
+format = '[ $hash]($style)'
+style = 'bold yellow'
+commit_hash_length = 7
+
+[git_state]
+format = '[:](white)[$state( $progress_current/$progress_total)]($style)'
+style = 'bold bright-red'
+
+[git_status]
+format = '($ahead_behind$stashed$staged$deleted$modified$renamed$conflicted$untracked)'
+ahead = '[ ⬆](bold bright-purple)'
+behind = '[ ⬇](bold bright-purple)'
+diverged = '[ ⬆⬇](bold bright-purple)'
+stashed = '[ ✭](bold cyan)'
+staged = '[ ✚](bold green)'
+deleted = '[ ✖](bold red)'
+modified = '[ ✱](bold blue)'
+renamed = '[ ➜](bold purple)'
+conflicted = '[ ═](bold yellow)'
+untracked = '[ ◼](bold white)'

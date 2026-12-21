@@ -1,9 +1,9 @@
-dotmodules = zsh vim git gnupg editorconfig kitty
+dotmodules = zsh starship vim git gnupg editorconfig kitty
 vimplugurl = https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 artifacts_dir = ci-artifacts
 
 .PHONY: *
-install: dotfiles-dir stow vim-plug prezto post-install
+install: dotfiles-dir stow vim-plug antidote post-install
 uninstall: unstow
 
 homebrew-required:
@@ -22,11 +22,10 @@ dotfiles-dir:
 	$(info Writing install path to ~/.dotfiles-dir)
 	@pwd > ~/.dotfiles-dir
 
-prezto:
-	$(info Setting up prezto)
+antidote:
+	$(info Setting up antidote and zsh plugins)
 	@git submodule update --quiet --init --recursive
-	@mkdir -p modules/prezto/contrib
-	@cd modules/prezto/contrib && ln -sf ../../prompt-aleks .
+	@zsh -c 'source modules/antidote/antidote.zsh && antidote bundle <modules/zsh/.zsh_plugins.txt >|var/zsh-init-cache/zsh_plugins.zsh'
 
 stow:
 	$(info Verifying if no current configs installed)
@@ -47,14 +46,21 @@ post-install:
 	$(info Running post-install hooks)
 	@find hooks/post-install -maxdepth 1 -type f -exec {} \;
 
-update-prezto:
-	$(info Updating prezto git submodule to the latest version)
-	@git submodule update --remote prezto
+update-plugins:
+	$(info Updating zsh plugins and re-pinning them to their latest commits)
+	@zsh -c 'source modules/antidote/antidote.zsh && \
+		tmp=var/zsh-init-cache/zsh_plugins.txt.tmp && \
+		antidote pin --remove <modules/zsh/.zsh_plugins.txt >|$$tmp && \
+		mv $$tmp modules/zsh/.zsh_plugins.txt && \
+		antidote bundle <modules/zsh/.zsh_plugins.txt >/dev/null && \
+		antidote update --bundles && \
+		antidote pin <modules/zsh/.zsh_plugins.txt >|$$tmp && \
+		mv $$tmp modules/zsh/.zsh_plugins.txt'
+	$(info Review the new pins with: git diff modules/zsh/.zsh_plugins.txt)
 
-reset-prezto:
-	$(info Resetting prezto git submodule to checked in version)
-	@git submodule deinit -f prezto
-	@git submodule update --init prezto
+update-antidote:
+	$(info Updating antidote git submodule to the latest version)
+	@git submodule update --remote modules/antidote
 
 zprof:
 	$(info Profiling single zsh run)

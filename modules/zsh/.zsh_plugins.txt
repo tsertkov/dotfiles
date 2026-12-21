@@ -1,0 +1,15 @@
+# ~/.zsh_plugins.txt - zsh plugins loaded by antidote
+#
+# Bundles are pinned to a commit. To move them forward, run `make update-plugins`.
+
+# key bindings and line editor widgets (emacs mode, Home/End, Ctrl+Left/Right, ...)
+mattmc3/zephyr path:plugins/editor pin:ab39a387fdedd6b5ce07f16b50bf62e22e4cdda1
+
+# completions: extra definitions first, then compinit with prezto-like styles
+zsh-users/zsh-completions kind:fpath path:src pin:496e684ffa1bc6bb7f89aada79943a40f10b2a00
+mattmc3/zephyr path:plugins/completion pin:ab39a387fdedd6b5ce07f16b50bf62e22e4cdda1
+
+# fish-like features; syntax highlighting has to load before substring search
+zsh-users/zsh-autosuggestions pin:85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5
+zsh-users/zsh-syntax-highlighting pin:0c549153c86faeac6078497c9c34a4abb11da001
+zsh-users/zsh-history-substring-search pin:a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a
